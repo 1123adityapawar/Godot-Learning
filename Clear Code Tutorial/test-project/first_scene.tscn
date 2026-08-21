@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://beprs432thken"]
+
+[ext_resource type="Script" uid="uid://bjmcysnvjj2sw" path="res://scripts/first_scene.gd" id="1_5qpg1"]
+[ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://icon.svg" id="1_ngiyr"]
+[ext_resource type="PackedScene" uid="uid://dkgr0kopua3pv" path="res://stick_figure.tscn" id="2_y5rs1"]
+
+[node name="FirstScene" type="Node2D"]
+script = ExtResource("1_5qpg1")
+
+[node name="Face" type="Sprite2D" parent="."]
+position = Vector2(140, 123.00001)
+rotation = 0.017453292
+texture = ExtResource("1_ngiyr")
+
+[node name="Face2" type="Sprite2D" parent="."]
+modulate = Color(1, 0.43137255, 0.3764706, 1)
+position = Vector2(368, 270)
+rotation = 0.017453292
+texture = ExtResource("1_ngiyr")
+
+[node name="StickFigure" parent="." instance=ExtResource("2_y5rs1")]
+position = Vector2(546, 113.99999)
+scale = Vector2(0.675, 0.675)

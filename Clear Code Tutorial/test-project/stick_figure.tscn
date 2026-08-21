@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkgr0kopua3pv"]
+
+[ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://icon.svg" id="1_vhirs"]
+
+[node name="FirstScene" type="Node2D"]
+
+[node name="Face" type="Sprite2D" parent="."]
+position = Vector2(504.25204, 67.10721)
+rotation = 0.017453292
+texture = ExtResource("1_vhirs")
+
+[node name="LeftArm" type="Sprite2D" parent="."]
+position = Vector2(686.252, 196.10721)
+rotation = 0.37754184
+scale = Vector2(1.5859015, 0.36718735)
+texture = ExtResource("1_vhirs")
+
+[node name="LeftHand" type="Sprite2D" parent="LeftArm"]
+position = Vector2(72.26785, -202.88232)
+rotation = -1.4729124
+scale = Vector2(3.9953394, 0.4448481)
+skew = 0.97321427
+texture = ExtResource("1_vhirs")
+
+[node name="RightArm" type="Sprite2D" parent="."]
+position = Vector2(323.25208, 186.10718)
+rotation = -0.36128315
+scale = Vector2(1.5859015, 0.36718735)
+texture = ExtResource("1_vhirs")
+
+[node name="RightHand" type="Sprite2D" parent="RightArm"]
+position = Vector2(-79.0646, -213.46521)
+rotation = 1.4666339
+scale = Vector2(3.9578502, 0.46246436)
+skew = -0.9928091
+texture = ExtResource("1_vhirs")
+
+[node name="LeftLeg" type="Sprite2D" parent="."]
+position = Vector2(415.99994, 496.99997)
+rotation = 0.017453292
+scale = Vector2(0.3667369, 2.4003348)
+texture = ExtResource("1_vhirs")
+
+[node name="RightLeg" type="Sprite2D" parent="."]
+position = Vector2(584.99994, 496.99997)
+rotation = 0.017453292
+scale = Vector2(0.3667369, 2.4003348)
+texture = ExtResource("1_vhirs")
+
+[node name="Torso" type="Sprite2D" parent="."]
+position = Vector2(502.25204, 276.10724)
+scale = Vector2(1.734375, 2.296875)
+texture = ExtResource("1_vhirs")
