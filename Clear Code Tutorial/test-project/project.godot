@@ -11,6 +11,6 @@ config_version=5
 [application]
 
 config/name="Test Project"
-run/main_scene="uid://beprs432thken"
+run/main_scene="uid://dfx1pb8ha8xdf"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
