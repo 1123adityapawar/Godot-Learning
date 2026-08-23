@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfj02p232uqef"]
+
+[ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://icon.svg" id="1_jqfpr"]
+[ext_resource type="Script" uid="uid://dch5fjg4yt6e8" path="res://scripts/coding_2.gd" id="1_knjnh"]
+
+[node name="Coding2" type="Node2D"]
+script = ExtResource("1_knjnh")
+
+[node name="GodotIcon" type="Sprite2D" parent="."]
+position = Vector2(104, 80)
+texture = ExtResource("1_jqfpr")
+
+[node name="ExerciseSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.28235295, 0.16078432, 1)
+position = Vector2(111, 297)
+texture = ExtResource("1_jqfpr")

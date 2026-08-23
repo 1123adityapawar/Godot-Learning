@@ -1,4 +1,4 @@
-* Q - Select Mode 
+* Q - Select Mode
 
 &#x09;Ctrl + Drag to rotate object
 
@@ -16,5 +16,7 @@
 
 
 
+* F5 -> Run main scene
 
+&#x20;  F6 -> Run current scene
 
