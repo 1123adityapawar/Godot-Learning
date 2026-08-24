@@ -20,3 +20,7 @@
 
 &#x20;  F6 -> Run current scene
 
+
+
+* Ctrl + / -> Comments in/out selected lines
+
