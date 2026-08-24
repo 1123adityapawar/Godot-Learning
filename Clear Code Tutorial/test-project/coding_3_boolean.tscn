@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddn7jumae5q53"]
+
+[ext_resource type="Script" uid="uid://dv3ggaoprw5fn" path="res://scripts/coding_3_boolean.gd" id="1_em7bu"]
+[ext_resource type="Texture2D" uid="uid://d04aeigorso2u" path="res://icon.svg" id="2_qce8j"]
+[ext_resource type="Script" uid="uid://7xni5dq0xgt3" path="res://scripts/boolean_exercise.gd" id="3_sm0xf"]
+
+[node name="Coding3Boolean" type="Node2D"]
+script = ExtResource("1_em7bu")
+
+[node name="GodotIcon" type="Sprite2D" parent="."]
+position = Vector2(135, 115)
+texture = ExtResource("2_qce8j")
+script = ExtResource("3_sm0xf")
