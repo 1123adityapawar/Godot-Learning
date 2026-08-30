@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2kad8t06uuul"]
+
+[ext_resource type="Script" uid="uid://ox3us1ykwlan" path="res://scripts/functions_exercise.gd" id="1_1ba7p"]
+
+[node name="FunctionsExercise" type="Node2D"]
+script = ExtResource("1_1ba7p")
