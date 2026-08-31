@@ -12,7 +12,3 @@ func _physics_process(delta: float) -> void:
 	direction = Input.get_vector("left", "right", "up", "down") # read notes to see how this method works
 	
 	position += direction * speed * delta
-	
-	#Exercise
-	if Input.is_action_just_pressed("space") :
-		print("Space bar pressed")
