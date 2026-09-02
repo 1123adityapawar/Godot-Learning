@@ -24,3 +24,7 @@
 
 * Ctrl + / -> Comments in/out selected lines
 
+
+
+* Ctrl + Alt while dragging points of a Sprite/Collision Body -> Mirrors the dragged changes symmetrically
+
