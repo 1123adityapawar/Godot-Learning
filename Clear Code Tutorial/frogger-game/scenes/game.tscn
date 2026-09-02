@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dfq2iqhuccltx"]
+[gd_scene load_steps=5 format=3 uid="uid://dfq2iqhuccltx"]
 
 [ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://dghd7rii024ea" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cjua4sbo6werf" path="res://scenes/green_tree.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://cpqvl7dpmbat1" path="res://scenes/game_screen_edges.tscn" id="4_lbhrr"]
 
 [node name="Game" type="Node2D"]
 metadata/_edit_vertical_guides_ = [-192.0, 192.0]
@@ -17,3 +18,23 @@ position = Vector2(51, 266)
 
 [node name="GreenTree" parent="." instance=ExtResource("3_lnu2h")]
 position = Vector2(47, 218)
+
+[node name="Borders" type="Node2D" parent="."]
+
+[node name="RightEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+position = Vector2(192, -320)
+scale = Vector2(1, 4.355)
+
+[node name="LeftEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+position = Vector2(-192, -320)
+scale = Vector2(1, 4.355)
+
+[node name="TopEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+position = Vector2(193, -320)
+rotation = 1.5707964
+scale = Vector2(1, 2.63)
+
+[node name="BottomEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+position = Vector2(193, 320)
+rotation = 1.5707964
+scale = Vector2(1, 2.63)

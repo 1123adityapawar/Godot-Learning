@@ -11,15 +11,21 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	direction = Input.get_vector("left", "right", "up", "down") # read notes to see how this method works
 	
-	if direction.x < 0 and position.x <= -185 : #Left
-		direction.x = 0
-	if direction.x > 0 and position.x >= 185 : #Right
-		direction.x = 0
-	if direction.y < 0 and position.y <= -315 : #Top
-		direction.y = 0
-	if direction.y > 0 and position.y >= 280 : #Bottom
-		direction.y = 0
-	
 	#Velocity is a property of CharacterBody2D and it's necessary for collisions to take place
 	velocity = direction * speed
+	
+	animation()
 	move_and_slide()
+
+func animation() :
+	if direction:
+		if direction.x < 0 : #left
+			$AnimatedSprite2D.play("left")
+		if direction.x > 0 : #right
+			$AnimatedSprite2D.play("right")
+		if direction.y < 0 : #forward
+			$AnimatedSprite2D.play("forward")
+		if direction.y > 0 : #backward
+			$AnimatedSprite2D.play("backward")
+	else : 
+		$AnimatedSprite2D.frame = 0
