@@ -1,40 +1,60 @@
-[gd_scene load_steps=5 format=3 uid="uid://dfq2iqhuccltx"]
+[gd_scene format=3 uid="uid://dfq2iqhuccltx"]
 
+[ext_resource type="Script" uid="uid://lmmb43nqrjda" path="res://scripts/game.gd" id="1_iywne"]
 [ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://dghd7rii024ea" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cjua4sbo6werf" path="res://scenes/green_tree.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cpqvl7dpmbat1" path="res://scenes/game_screen_edges.tscn" id="4_lbhrr"]
 
-[node name="Game" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xhmx"]
+size = Vector2(382, 20)
+
+[node name="Game" type="Node2D" unique_id=2070588454]
+script = ExtResource("1_iywne")
 metadata/_edit_vertical_guides_ = [-192.0, 192.0]
 metadata/_edit_horizontal_guides_ = [320.0, -320.0]
 
-[node name="Map" type="Sprite2D" parent="."]
+[node name="Map" type="Sprite2D" parent="." unique_id=785430655]
 texture_filter = 1
 texture = ExtResource("1_uwrxv")
 
-[node name="Player" parent="." instance=ExtResource("2_yqjtg")]
+[node name="Player" parent="." unique_id=185346459 instance=ExtResource("2_yqjtg")]
 position = Vector2(51, 266)
 
-[node name="GreenTree" parent="." instance=ExtResource("3_lnu2h")]
+[node name="GreenTree" parent="." unique_id=566485935 instance=ExtResource("3_lnu2h")]
 position = Vector2(47, 218)
 
-[node name="Borders" type="Node2D" parent="."]
+[node name="Borders" type="Node2D" parent="." unique_id=2132941814]
 
-[node name="RightEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+[node name="RightEdge" parent="Borders" unique_id=562318577 instance=ExtResource("4_lbhrr")]
 position = Vector2(192, -320)
 scale = Vector2(1, 4.355)
 
-[node name="LeftEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+[node name="LeftEdge" parent="Borders" unique_id=565922019 instance=ExtResource("4_lbhrr")]
 position = Vector2(-192, -320)
 scale = Vector2(1, 4.355)
 
-[node name="TopEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+[node name="TopEdge" parent="Borders" unique_id=1028463332 instance=ExtResource("4_lbhrr")]
 position = Vector2(193, -320)
 rotation = 1.5707964
 scale = Vector2(1, 2.63)
 
-[node name="BottomEdge" parent="Borders" instance=ExtResource("4_lbhrr")]
+[node name="BottomEdge" parent="Borders" unique_id=1554592786 instance=ExtResource("4_lbhrr")]
 position = Vector2(193, 320)
 rotation = 1.5707964
 scale = Vector2(1, 2.63)
+
+[node name="Timers" type="Node2D" parent="." unique_id=654711324]
+
+[node name="CarTimer" type="Timer" parent="Timers" unique_id=2036383280]
+wait_time = 3.0
+autostart = true
+
+[node name="FinishArea2D" type="Area2D" parent="." unique_id=1356420929]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea2D" unique_id=1922942702]
+position = Vector2(0, -298)
+shape = SubResource("RectangleShape2D_5xhmx")
+
+[connection signal="timeout" from="Timers/CarTimer" to="." method="_car_timer_timeout"]
+[connection signal="body_entered" from="FinishArea2D" to="." method="_on_finish_area_2d_body_entered"]
