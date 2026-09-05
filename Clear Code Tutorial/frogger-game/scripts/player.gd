@@ -18,14 +18,11 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func animation() :
-	if direction:
-		if direction.x < 0 : #left
-			$AnimatedSprite2D.play("left")
-		if direction.x > 0 : #right
-			$AnimatedSprite2D.play("right")
-		if direction.y < 0 : #forward
-			$AnimatedSprite2D.play("forward")
-		if direction.y > 0 : #backward
-			$AnimatedSprite2D.play("backward")
+	if direction != Vector2.ZERO:
+		if direction.x != 0 :
+			$AnimatedSprite2D.animation = 'left' if direction.x < 0 else 'right'
+		else :
+			$AnimatedSprite2D.animation = 'forward' if direction.y < 0 else 'backward'
+
 	else : 
 		$AnimatedSprite2D.frame = 0
