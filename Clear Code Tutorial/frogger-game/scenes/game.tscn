@@ -18,12 +18,6 @@ metadata/_edit_horizontal_guides_ = [320.0, -320.0]
 texture_filter = 1
 texture = ExtResource("1_uwrxv")
 
-[node name="Player" parent="." unique_id=185346459 instance=ExtResource("2_yqjtg")]
-position = Vector2(51, 266)
-
-[node name="GreenTree" parent="." unique_id=566485935 instance=ExtResource("3_lnu2h")]
-position = Vector2(47, 218)
-
 [node name="Borders" type="Node2D" parent="." unique_id=2132941814]
 
 [node name="RightEdge" parent="Borders" unique_id=562318577 instance=ExtResource("4_lbhrr")]
@@ -44,10 +38,18 @@ position = Vector2(193, 320)
 rotation = 1.5707964
 scale = Vector2(1, 2.63)
 
+[node name="Objects" type="Node2D" parent="." unique_id=1711233222]
+
+[node name="Player" parent="Objects" unique_id=185346459 instance=ExtResource("2_yqjtg")]
+position = Vector2(51, 266)
+
+[node name="GreenTree" parent="Objects" unique_id=566485935 instance=ExtResource("3_lnu2h")]
+position = Vector2(47, 218)
+
 [node name="Timers" type="Node2D" parent="." unique_id=654711324]
 
 [node name="CarTimer" type="Timer" parent="Timers" unique_id=2036383280]
-wait_time = 3.0
+wait_time = 0.5
 autostart = true
 
 [node name="FinishArea2D" type="Area2D" parent="." unique_id=1356420929]
@@ -55,6 +57,37 @@ autostart = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea2D" unique_id=1922942702]
 position = Vector2(0, -298)
 shape = SubResource("RectangleShape2D_5xhmx")
+
+[node name="RightCarStartPositions" type="Node2D" parent="." unique_id=600955442]
+
+[node name="Marker2D" type="Marker2D" parent="RightCarStartPositions" unique_id=338624505]
+position = Vector2(200, 162)
+
+[node name="Marker2D2" type="Marker2D" parent="RightCarStartPositions" unique_id=1676051]
+position = Vector2(200, 114)
+
+[node name="Marker2D3" type="Marker2D" parent="RightCarStartPositions" unique_id=534227669]
+position = Vector2(200, 5)
+
+[node name="Marker2D4" type="Marker2D" parent="RightCarStartPositions" unique_id=1440357573]
+position = Vector2(200, -52)
+
+[node name="Marker2D5" type="Marker2D" parent="RightCarStartPositions" unique_id=1501398217]
+position = Vector2(200, -93)
+
+[node name="LeftCarStartPositions" type="Node2D" parent="." unique_id=590269944]
+
+[node name="Marker2D6" type="Marker2D" parent="LeftCarStartPositions" unique_id=772387763]
+position = Vector2(-202, -118)
+
+[node name="Marker2D7" type="Marker2D" parent="LeftCarStartPositions" unique_id=1837614220]
+position = Vector2(-202, -25)
+
+[node name="Marker2D8" type="Marker2D" parent="LeftCarStartPositions" unique_id=809554851]
+position = Vector2(-202, 95)
+
+[node name="Marker2D9" type="Marker2D" parent="LeftCarStartPositions" unique_id=1468048401]
+position = Vector2(-202, 140)
 
 [connection signal="timeout" from="Timers/CarTimer" to="." method="_car_timer_timeout"]
 [connection signal="body_entered" from="FinishArea2D" to="." method="_on_finish_area_2d_body_entered"]
