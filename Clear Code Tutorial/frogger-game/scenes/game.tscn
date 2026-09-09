@@ -39,6 +39,7 @@ rotation = 1.5707964
 scale = Vector2(1, 2.63)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1711233222]
+y_sort_enabled = true
 
 [node name="Player" parent="Objects" unique_id=185346459 instance=ExtResource("2_yqjtg")]
 position = Vector2(51, 266)

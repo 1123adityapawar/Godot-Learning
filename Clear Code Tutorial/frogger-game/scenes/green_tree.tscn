@@ -3,14 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://d0so81ys3820n" path="res://graphics/objects/tree1.png" id="1_3kn0c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1l4hr"]
-size = Vector2(8, 10)
+size = Vector2(12, 14)
 
 [node name="GreenTree" type="StaticBody2D" unique_id=899806036]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=865842825]
-position = Vector2(0, 10)
-shape = SubResource("RectangleShape2D_1l4hr")
-
 [node name="GreenTreeSprite" type="Sprite2D" parent="." unique_id=991656894]
 texture = ExtResource("1_3kn0c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=865842825]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_1l4hr")
