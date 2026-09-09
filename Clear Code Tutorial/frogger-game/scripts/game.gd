@@ -14,7 +14,7 @@ func _car_timer_timeout() -> void:
 	var left_car = car_scene.instantiate() as Area2D
 	
 	# get_children() method returns an array of the child nodes 
-	# pick_random() method picks a random element from the array
+	# pick_random() method returns a random element from the array
 	var right_pos_marker = $RightCarStartPositions.get_children().pick_random() as Marker2D
 	var left_pos_marker = $LeftCarStartPositions.get_children().pick_random() as Marker2D
 	
