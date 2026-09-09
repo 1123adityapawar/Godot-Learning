@@ -3,10 +3,6 @@
 [ext_resource type="Script" uid="uid://biwath72141ao" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://c4q6c7mxqh78h" path="res://graphics/player/player_tileset.png" id="2_g2els"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
-radius = 6.0
-height = 12.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
 atlas = ExtResource("2_g2els")
 region = Rect2(16, 0, 16, 16)
@@ -126,6 +122,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 5.0
+height = 12.0
+
 [node name="Player" type="CharacterBody2D" unique_id=2116235882]
 collision_layer = 2
 collision_mask = 13
@@ -141,11 +141,13 @@ limit_bottom = 350
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1643711791]
-position = Vector2(0, 1)
-shape = SubResource("CapsuleShape2D_g2els")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=370518227]
 sprite_frames = SubResource("SpriteFrames_tuyoq")
 animation = &"forward"
 autoplay = "backward"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1643711791]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_g2els")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

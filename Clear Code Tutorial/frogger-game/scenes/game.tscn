@@ -53,6 +53,8 @@ wait_time = 0.5
 autostart = true
 
 [node name="FinishArea2D" type="Area2D" parent="." unique_id=1356420929]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea2D" unique_id=1922942702]
 position = Vector2(0, -298)
@@ -90,4 +92,4 @@ position = Vector2(-202, 95)
 position = Vector2(-202, 140)
 
 [connection signal="timeout" from="Timers/CarTimer" to="." method="_car_timer_timeout"]
-[connection signal="body_entered" from="FinishArea2D" to="." method="_on_finish_area_2d_body_entered"]
+[connection signal="body_entered" from="FinishArea2D" to="." method="_on_finish_line_entered"]

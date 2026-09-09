@@ -13,6 +13,11 @@ func _car_timer_timeout() -> void:
 	var right_car = car_scene.instantiate() as Area2D #so while writing the code further, we get all Area2D suggestions whenever we use car var
 	var left_car = car_scene.instantiate() as Area2D
 	
+	right_car.connect("body_entered", car_collided)
+	left_car.connect("body_entered", car_collided)
+	# We dont give parenthesis to car_collisions func here as we dont wanna call it in the above line
+	# We are basically telling Godot that when a body
+	
 	# get_children() method returns an array of the child nodes 
 	# pick_random() method returns a random element from the array
 	var right_pos_marker = $RightCarStartPositions.get_children().pick_random() as Marker2D
@@ -26,10 +31,12 @@ func _car_timer_timeout() -> void:
 	$Objects.add_child(right_car) 
 	$Objects.add_child(left_car) 
 
-func _on_finish_area_2d_body_entered(body: Node2D) -> void:
+func _on_finish_line_entered(body: Node2D) -> void:
+	#We dont need to check if body == $Player anymore 
+	#cause we've set up the Layers and Masks for the Finish line as well as the Player accordingly
 	print(body)
-	print($Objects/Player)
-	if body == $Objects/Player :
-		print("Player entered")
-	else :
-		print("Unknown body entered")
+	print("Finish Line Crossed")
+
+#We'll use common func for right as well as left car's collisions
+func car_collided(_body): # _body cuz we dont need it
+	print("Car has collided with player")
