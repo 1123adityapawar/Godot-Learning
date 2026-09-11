@@ -28,3 +28,7 @@
 
 * Ctrl + Alt while dragging points of a Sprite/Collision Body -> Mirrors the dragged changes symmetrically
 
+
+
+* Ctrl + Shift + D (in code editor) -> Duplicates the selected line of code 
+

@@ -22,14 +22,14 @@ func _car_timer_timeout() -> void:
 	# pick_random() method returns a random element from the array
 	var right_pos_marker = $RightCarStartPositions.get_children().pick_random() as Marker2D
 	var left_pos_marker = $LeftCarStartPositions.get_children().pick_random() as Marker2D
-	
+
 	#Setting the car spawn positions
 	right_car.position = right_pos_marker.position
 	left_car.position = left_pos_marker.position
 	
 	#Attaching the car scene to the main game scene i.e. spawning the car
-	$Objects.add_child(right_car) 
-	$Objects.add_child(left_car) 
+	$Environment/SpawnedCars.add_child(right_car) 
+	$Environment/SpawnedCars.add_child(left_car) 
 
 func _on_finish_line_entered(body: Node2D) -> void:
 	#We dont need to check if body == $Player anymore 
