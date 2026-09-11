@@ -2,12 +2,12 @@ extends Area2D
 
 var speed := 160
 var direction := Vector2.LEFT
-
 var car_color := [
 	preload("res://graphics/cars/green.png"),
 	preload("res://graphics/cars/red.png"),
-	preload("res://graphics/cars/yellow.png"),
+	preload("res://graphics/cars/yellow.png")
 ]
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

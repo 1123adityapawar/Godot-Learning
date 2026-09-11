@@ -2,6 +2,7 @@ extends Node2D
 
 #Storing the car scene
 var car_scene : PackedScene = preload("res://scenes/car.tscn")
+var score : int
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -40,3 +41,9 @@ func _on_finish_line_entered(body: Node2D) -> void:
 #We'll use common func for right as well as left car's collisions
 func car_collided(_body): # _body cuz we dont need it
 	print("Car has collided with player")
+
+
+func _on_score_timer_timeout() -> void:
+	score += 1
+	$CanvasLayer/Label.set_text('Score: ' + str(score))
+	
