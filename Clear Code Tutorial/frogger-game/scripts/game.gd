@@ -32,18 +32,29 @@ func _car_timer_timeout() -> void:
 	$Environment/SpawnedCars.add_child(right_car) 
 	$Environment/SpawnedCars.add_child(left_car) 
 
-func _on_finish_line_entered(body: Node2D) -> void:
+func _on_finish_line_entered(_body: Node2D) -> void:
 	#We dont need to check if body == $Player anymore 
 	#cause we've set up the Layers and Masks for the Finish line as well as the Player accordingly
-	print(body)
-	print("Finish Line Crossed")
+	print("Won")
+	call_deferred("change_scene")
 
 #We'll use common func for right as well as left car's collisions
 func car_collided(_body): # _body cuz we dont need it
-	print("Car has collided with player")
+	print("Lost")
+	call_deferred("change_scene")
+	# Godot can throw errors if we change the current scene while it is
+	# processing the current physics/collision event, so we use call_deferred()
+	# which basically tells Godot: let the current operation finish,
+	# then call this function so the scene transitions safely.
 
 
 func _on_score_timer_timeout() -> void:
 	score += 1
 	$CanvasLayer/Label.set_text('Score: ' + str(score))
-	
+
+
+func change_scene() :
+	get_tree().change_scene_to_file("res://scenes/title.tscn")
+	# get_tree() gives us a reference to the SceneTree,
+	# which manages the currently running scene and its nodes.
+	# change_scene_to_file() tells the SceneTree to switch to another scene.
