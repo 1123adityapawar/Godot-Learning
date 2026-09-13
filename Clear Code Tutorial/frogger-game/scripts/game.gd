@@ -1,5 +1,7 @@
 extends Node2D
 
+#THIS COMMENT MARKS THE END OF THIS PROJECT
+
 #Storing the car scene
 var car_scene : PackedScene = preload("res://scenes/car.tscn")
 var score : int
