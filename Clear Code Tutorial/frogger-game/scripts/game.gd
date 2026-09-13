@@ -35,12 +35,13 @@ func _car_timer_timeout() -> void:
 func _on_finish_line_entered(_body: Node2D) -> void:
 	#We dont need to check if body == $Player anymore 
 	#cause we've set up the Layers and Masks for the Finish line as well as the Player accordingly
-	print("Won")
+	Global.score = score
+	Global.game_result = 1
 	call_deferred("change_scene")
 
 #We'll use common func for right as well as left car's collisions
 func car_collided(_body): # _body cuz we dont need it
-	print("Lost")
+	Global.game_result = 0
 	call_deferred("change_scene")
 	# Godot can throw errors if we change the current scene while it is
 	# processing the current physics/collision event, so we use call_deferred()
