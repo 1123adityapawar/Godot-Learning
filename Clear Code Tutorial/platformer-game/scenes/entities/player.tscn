@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ed60lwykumhf"]
+
+[ext_resource type="Script" uid="uid://bvlvaxfud8j1v" path="res://scripts/player.gd" id="1_ucweq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xhmx"]
+
+[node name="Player" type="CharacterBody2D" unique_id=78775730]
+script = ExtResource("1_ucweq")
+gravity = 600
+jump_strength = 250
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2101766993]
+shape = SubResource("CapsuleShape2D_5xhmx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1715723527]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.5
