@@ -14,6 +14,10 @@ func get_input():
 	direction_x = Input.get_axis("left", "right")
 	# "left" returns -1.0, "right" returns 1.0, else returns 0
 	
+	if Input.is_action_just_pressed("shoot") and $ShootBuffer.is_stopped() :# 0.5s, Oneshot ON
+			print("Shooting")
+			$ShootBuffer.start()
+		
 	if Input.is_action_just_pressed("jump"):
 		if is_on_floor() :
 			velocity.y = -jump_strength
