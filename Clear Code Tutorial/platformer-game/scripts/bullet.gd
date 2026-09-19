@@ -1,0 +1,18 @@
+extends Area2D
+
+var direction : Vector2
+var speed := 400
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+func _physics_process(delta: float) -> void:
+	position += speed * direction * delta
+	#Area2D doesn't have a velocity and move_and_slide() property and method resp
+
+func setup(pos: Vector2, dir: Vector2):
+	position = pos + dir*16 #so the bullets start from player border not from inside the player
+	direction = dir
+	
