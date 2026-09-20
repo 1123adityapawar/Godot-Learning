@@ -30,5 +30,9 @@
 
 
 
-* Ctrl + Shift + D (in code editor) -> Duplicates the selected line of code 
+* Ctrl + Shift + D (in code editor) -> Duplicates the selected line of code
+
+
+
+* Ctrl + Mouse scroll (in AnimationPlayer) -> Zooms in/out the timeline
 

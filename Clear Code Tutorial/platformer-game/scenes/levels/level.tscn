@@ -17,14 +17,14 @@ position = Vector2(488.5, 296)
 shape = SubResource("RectangleShape2D_5xhmx")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1048188541]
-position = Vector2(495.00003, 286)
-scale = Vector2(7.59375, 1)
+position = Vector2(488.49997, 287.5)
+scale = Vector2(7.429688, 0.9765624)
 texture = ExtResource("2_b2cq8")
 
 [node name="Entities" type="Node2D" parent="." unique_id=1024792364]
 
 [node name="Player" parent="Entities" unique_id=78775730 instance=ExtResource("1_377w7")]
-position = Vector2(56, 204)
+position = Vector2(133, 211)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=685094705]
 

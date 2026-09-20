@@ -8,6 +8,18 @@ var last_dir_x : float = 1 #default RIGHT dir
 var dash := 0
 var dash_strength := 250
 
+#We map a dict according to the direction and sprite frames
+const gun_dir := {
+	Vector2i(1,0) : 0, #right
+	Vector2i(1,1) : 1, #bottom right
+	Vector2i(0,1) : 2, #bottom
+	Vector2i(-1,1) : 3, #bottom left
+	Vector2i(-1,0) : 4, #left
+	Vector2i(-1,-1) : 5, #top left
+	Vector2i(0,-1) : 6, #top
+	Vector2i(1,-1) : 7 #top right
+}
+
 @export var gravity := 10
 @export var jump_strength := 10
 # @export shows us these vars in the Inspector tab and you can edit them and see the changes during runtime too
@@ -55,8 +67,8 @@ func get_input():
 			$DashTime.start()
 			$DashCooldown.start()
 		
-	#JUMP	
-	if Input.is_action_just_pressed("jump"):
+	#JUMP
+	if Input.is_action_just_pressed("jump"): 
 		if is_on_floor() :
 			velocity.y = -jump_strength
 			
@@ -69,6 +81,27 @@ func apply_gravity(delta) :
 	velocity.y += gravity * delta
 
 
+func animation():
+	var raw_dir := get_local_mouse_position().normalized()
+	var adjusted_dir := Vector2i(round(raw_dir.x), round(raw_dir.y)) #vector2i takes only int
+	#we're rounding off the normalized vector to 0, 1 or -1 for each axis (x,y)
+	
+	$Torso.frame = gun_dir[adjusted_dir] #we call the frames by giving it the direction vector2
+	$Legs.flip_h = last_dir_x < 0 #LEFT
+	
+	if is_on_floor() and $DashTime.is_stopped() :
+		if velocity.x : 
+			$AnimationPlayer.play("run")
+		else : 
+			$AnimationPlayer.play("idle")
+	
+	elif !$DashTime.is_stopped() : 
+		$AnimationPlayer.play("double_jump_and_dash")
+	
+	else : 
+		$AnimationPlayer.play("jumping")
+		
+		
 func _physics_process(delta: float) -> void:
 	get_input() 
 	
@@ -81,7 +114,4 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0
 		
 	move_and_slide()
-	
-	
-#func _on_dash_time_timeout() -> void:
-	#speed = 250 #resetting to original
+	animation()
