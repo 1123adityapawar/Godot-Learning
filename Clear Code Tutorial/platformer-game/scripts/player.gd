@@ -30,6 +30,8 @@ signal shoot(pos:Vector2, dir:Vector2) #this signal will be visible in the Inspe
 
 # We create a separate func to get input
 func get_input():
+	
+	
 	direction_x = Input.get_axis("left", "right")
 	# "left" returns -1.0, "right" returns 1.0, else returns 0
 	if direction_x != 0 :
@@ -50,6 +52,9 @@ func get_input():
 			#.normalized() makes the direction vector have a length of 1, i.e. √(x² + y²) = 1
 			#so that bullet speed doesn't change based on how far the cursor is
 			$ShootBuffer.start()
+			var tween = get_tree().create_tween()
+			tween.tween_property($Crosshair, "scale", Vector2(0.2, 0.2), 0.1) #to scale down
+			tween.tween_property($Crosshair, "scale", Vector2(0.4, 0.4), 0.1) #to scale back up
 	
 	#DASH
 	if Input.is_action_just_pressed("dash") and $DashCooldown.is_stopped() :
@@ -115,3 +120,8 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 	animation()
+	update_crosshair()
+
+
+func update_crosshair() :
+	$Crosshair.position = get_local_mouse_position().normalized() * 50

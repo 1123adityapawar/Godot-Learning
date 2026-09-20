@@ -24,7 +24,7 @@ texture = ExtResource("2_b2cq8")
 [node name="Entities" type="Node2D" parent="." unique_id=1024792364]
 
 [node name="Player" parent="Entities" unique_id=78775730 instance=ExtResource("1_377w7")]
-position = Vector2(133, 211)
+position = Vector2(133, 204)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=685094705]
 

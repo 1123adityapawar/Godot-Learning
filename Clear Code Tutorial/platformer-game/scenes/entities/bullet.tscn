@@ -10,7 +10,7 @@ size = Vector2(10, 4)
 script = ExtResource("1_byxw7")
 
 [node name="Default" type="Sprite2D" parent="." unique_id=393057355]
-scale = Vector2(2, 2)
+scale = Vector2(1.505, 1.505)
 texture = ExtResource("1_ma0cl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=539861121]
