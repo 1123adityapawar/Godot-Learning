@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://jolhvsfm1d1o"]
+
+[ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="1_gs6nb"]
+[ext_resource type="Script" uid="uid://bca87o88wg83l" path="res://scripts/drone.gd" id="1_n87ok"]
+[ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/fire/explosion.png" id="3_xcp44"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs6nb"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n87ok"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcp44"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tq5o"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5xhmx"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_gs6nb")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_n87ok")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_xcp44")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_0tq5o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vf5s"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in55t"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvif6"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0gm0"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxefg"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khhpe"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87gur"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foggq"]
+atlas = ExtResource("3_xcp44")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u0eiq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vf5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in55t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvif6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0gm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxefg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khhpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87gur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_foggq")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_urvlt"]
+radius = 12.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u0eiq"]
+radius = 90.088844
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5xhmx"]
+radius = 19.104973
+
+[node name="Drone" type="CharacterBody2D" unique_id=1759545942]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_n87ok")
+
+[node name="Drone" type="AnimatedSprite2D" parent="." unique_id=853824716]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_5xhmx")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.76772434
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=896831389]
+visible = false
+position = Vector2(-1, -4)
+sprite_frames = SubResource("SpriteFrames_u0eiq")
+animation = &"explode"
+
+[node name="DroneCollision" type="CollisionShape2D" parent="." unique_id=372760158]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_urvlt")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1083616405]
+collision_layer = 0
+collision_mask = 2
+
+[node name="DetectionCollision" type="CollisionShape2D" parent="DetectionArea" unique_id=502473248]
+shape = SubResource("CircleShape2D_u0eiq")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=1831355089]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=557025518]
+shape = SubResource("CircleShape2D_5xhmx")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

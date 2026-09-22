@@ -19,4 +19,11 @@ func setup(pos: Vector2, dir: Vector2):
 	position = pos + dir*16 #so the bullets start from player border not from inside the player
 	direction = dir
 	
+
+func _on_body_entered(body: Node2D) -> void:
 	
+	#checks if the collided body has a .hit() func
+	if "hit" in body: #so this runs when drone gets hit, doesnt run when terrain gets hit
+		body.hit() 
+	
+	queue_free() # to delete bullet when it hits the drone or terrain
