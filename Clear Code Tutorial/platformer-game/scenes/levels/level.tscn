@@ -2780,13 +2780,33 @@ tile_map_data = PackedByteArray("AAAZAAoAAAAOAAAAAAAZAAsAAAAOAAEAAAAaAAoAAAAPAAA
 tile_set = SubResource("TileSet_mbbpy")
 
 [node name="Entities" type="Node2D" parent="." unique_id=1024792364]
-metadata/_edit_lock_ = true
 
 [node name="Player" parent="Entities" unique_id=78775730 instance=ExtResource("1_377w7")]
 position = Vector2(-481, 396)
 
 [node name="Drone" parent="Entities" unique_id=1759545942 instance=ExtResource("5_urvlt")]
 position = Vector2(101, 381)
+
+[node name="Drone2" parent="Entities" unique_id=790233803 instance=ExtResource("5_urvlt")]
+position = Vector2(867, 333)
+
+[node name="Drone5" parent="Entities" unique_id=39769804 instance=ExtResource("5_urvlt")]
+position = Vector2(871, 452)
+
+[node name="Drone3" parent="Entities" unique_id=119980045 instance=ExtResource("5_urvlt")]
+position = Vector2(569, 39)
+
+[node name="Drone7" parent="Entities" unique_id=436698280 instance=ExtResource("5_urvlt")]
+position = Vector2(634, 188)
+
+[node name="Drone8" parent="Entities" unique_id=536083492 instance=ExtResource("5_urvlt")]
+position = Vector2(672, 188)
+
+[node name="Drone4" parent="Entities" unique_id=1659138522 instance=ExtResource("5_urvlt")]
+position = Vector2(-217, 181)
+
+[node name="Drone6" parent="Entities" unique_id=857429755 instance=ExtResource("5_urvlt")]
+position = Vector2(-216, 219)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=685094705]
 metadata/_edit_lock_ = true

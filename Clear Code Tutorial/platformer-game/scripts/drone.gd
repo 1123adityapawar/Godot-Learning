@@ -10,9 +10,12 @@ var health := 3
 
 func _physics_process(_delta: float) -> void:
 	if player : 
-		var dir = (player.position - position).normalized()
-		velocity = dir * speed
+		var player_dir = (player.position - position).normalized()
+		direction = player_dir
+		velocity = direction * speed
 		move_and_slide()
+	
+	$Drone.flip_h = (direction.x>=0)
 
 
 func explode() :
@@ -26,10 +29,15 @@ func explode() :
 		$DetectionArea.set_deferred("monitoring", false)
 		$HitArea.set_deferred("monitoring", false)
 		
-		$Explosion.play("explode")
-		await $Explosion.animation_finished #waiting until the animation finishes
+		$AnimationPlayer.play("explosion")
+		await $AnimationPlayer.animation_finished #waiting until the animation finishes
+		
 		queue_free() #despawning the scene
 
+func chain_reaction_explode():
+	for drone in get_tree().get_nodes_in_group("Drones"):
+		if position.distance_to(drone.position) < 40 :
+			drone.explode()
 
 func _on_detection_area_body_entered(player_body: CharacterBody2D) -> void:
 	player = player_body
