@@ -6,6 +6,8 @@ var speed := 75
 var player : CharacterBody2D
 var health := 3
 
+#The Drone light flickering is on Autoplay in AnimationPlayer
+#The Drone's idle animation is on Autoplay in AnimatedSprite2D
 
 
 func _physics_process(_delta: float) -> void:
@@ -15,12 +17,14 @@ func _physics_process(_delta: float) -> void:
 		velocity = direction * speed
 		move_and_slide()
 	
-	$Drone.flip_h = (direction.x>=0)
+	$DroneVisuals.scale.x = -1 if (direction.x>=0) else 1
+	#-1 means flip.h = true, 1 means flip.h = false
+	#We're putting the Sprite and Light inside this Node2D so that both flip
 
 
 func explode() :
 	#Hiding the drone sprite and showing the explosion sprite
-		$Drone.hide()
+		$DroneVisuals.hide() #hides sprite as well as light
 		$Explosion.show()
 	
 		#Disabling all collisions/detections

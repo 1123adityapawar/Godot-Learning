@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c7v0ifpdabs2i" path="res://graphics/tilesets/subway.png" id="3_b2cq8"]
 [ext_resource type="Texture2D" uid="uid://cgh7234wked4l" path="res://graphics/tilesets/walls.png" id="3_xb4v1"]
 [ext_resource type="PackedScene" uid="uid://jolhvsfm1d1o" path="res://scenes/entities/drone.tscn" id="5_urvlt"]
+[ext_resource type="Texture2D" uid="uid://bo5lofshl02cv" path="res://graphics/lights/l0.png" id="6_d4w6o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2cq8"]
 texture = ExtResource("3_b2cq8")
@@ -2754,6 +2755,13 @@ texture = ExtResource("3_b2cq8")
 [sub_resource type="TileSet" id="TileSet_mbbpy"]
 sources/0 = SubResource("TileSetAtlasSource_mbbpy")
 
+[sub_resource type="Gradient" id="Gradient_urvlt"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5xhmx"]
+gradient = SubResource("Gradient_urvlt")
+fill_from = Vector2(0.49411765, 0.9588235)
+fill_to = Vector2(0.5, 0.7235294)
+
 [node name="Level" type="Node2D" unique_id=467706623]
 script = ExtResource("1_bovvr")
 metadata/_edit_horizontal_guides_ = [496.0, -352.0]
@@ -2810,5 +2818,60 @@ position = Vector2(-216, 219)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=685094705]
 metadata/_edit_lock_ = true
+
+[node name="BannerLights" type="Node2D" parent="." unique_id=1782077494]
+
+[node name="Arrow1" type="PointLight2D" parent="BannerLights" unique_id=792059683]
+position = Vector2(-47.5, 431)
+scale = Vector2(0.484375, 0.43750033)
+color = Color(0.0036706827, 0.2515909, 0, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_5xhmx")
+
+[node name="Arrow2" type="PointLight2D" parent="BannerLights" unique_id=1639159193]
+position = Vector2(560.5, 430.00003)
+scale = Vector2(0.45312494, 0.43750033)
+color = Color(0.0036706827, 0.2515909, 0, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_5xhmx")
+
+[node name="A1Board" type="PointLight2D" parent="BannerLights" unique_id=1875098599]
+position = Vector2(417, 190)
+scale = Vector2(0.484375, 0.43750033)
+color = Color(0.0036706827, 0.2515909, 0, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_5xhmx")
+
+[node name="EnvironmentLights" type="Node2D" parent="." unique_id=847937596]
+
+[node name="Door" type="PointLight2D" parent="EnvironmentLights" unique_id=2109841853]
+position = Vector2(1247, 238.5)
+scale = Vector2(0.062501214, 1.515625)
+color = Color(0.0036706827, 0.2515909, 0, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_5xhmx")
+
+[node name="Tubelight1" type="PointLight2D" parent="EnvironmentLights" unique_id=602254299]
+position = Vector2(192, 397)
+scale = Vector2(1, 2.1200004)
+energy = 5.0
+texture = ExtResource("6_d4w6o")
+
+[node name="Tubelight2" type="PointLight2D" parent="EnvironmentLights" unique_id=888558008]
+position = Vector2(272, 405.5)
+scale = Vector2(1, 2.46)
+energy = 5.0
+texture = ExtResource("6_d4w6o")
+
+[node name="Tubelight3" type="PointLight2D" parent="EnvironmentLights" unique_id=1004988456]
+position = Vector2(752, 388.5)
+scale = Vector2(1, 1.78)
+energy = 5.0
+texture = ExtResource("6_d4w6o")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=2101462097]
+color = Color(0.6387202, 0.758197, 1, 1)
+blend_mode = 2
+shadow_enabled = true
 
 [connection signal="shoot" from="Entities/Player" to="." method="_on_player_shoot"]

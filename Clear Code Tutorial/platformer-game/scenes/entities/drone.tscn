@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="1_gs6nb"]
 [ext_resource type="Script" uid="uid://bca87o88wg83l" path="res://scripts/drone.gd" id="1_n87ok"]
 [ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/fire/explosion.png" id="3_xcp44"]
+[ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="4_0tq5o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gs6nb"]
 atlas = ExtResource("1_gs6nb")
@@ -63,6 +64,35 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DroneVisuals/PointLight2D:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+
+[sub_resource type="Animation" id="Animation_6vf5s"]
+resource_name = "drone_light"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DroneVisuals/PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3005632),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.2, 0.2]
+}
 
 [sub_resource type="Animation" id="Animation_0tq5o"]
 resource_name = "explosion"
@@ -97,6 +127,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6vf5s"]
 _data = {
 &"RESET": SubResource("Animation_xcp44"),
+&"drone_light": SubResource("Animation_6vf5s"),
 &"explosion": SubResource("Animation_0tq5o")
 }
 
@@ -105,12 +136,21 @@ collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_n87ok")
 
-[node name="Drone" type="AnimatedSprite2D" parent="." unique_id=853824716]
+[node name="DroneVisuals" type="Node2D" parent="." unique_id=1222010179]
+
+[node name="Drone" type="AnimatedSprite2D" parent="DroneVisuals" unique_id=853824716]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_5xhmx")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.5219135
+
+[node name="PointLight2D" type="PointLight2D" parent="DroneVisuals" unique_id=525264169]
+position = Vector2(-4, 2)
+scale = Vector2(0.17, 0.14500001)
+color = Color(1, 0, 0, 1)
+energy = 1.2
+texture = ExtResource("4_0tq5o")
 
 [node name="Explosion" type="Sprite2D" parent="." unique_id=111130195]
 visible = false
@@ -119,10 +159,12 @@ texture = ExtResource("3_xcp44")
 hframes = 8
 
 [node name="DroneCollision" type="CollisionShape2D" parent="." unique_id=372760158]
+visible = false
 position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_urvlt")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1083616405]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -134,10 +176,12 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=557025518]
+visible = false
 shape = SubResource("CircleShape2D_5xhmx")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=656511793]
 libraries/ = SubResource("AnimationLibrary_6vf5s")
+autoplay = &"drone_light"
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
