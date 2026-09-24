@@ -2816,6 +2816,9 @@ position = Vector2(-217, 181)
 [node name="Drone6" parent="Entities" unique_id=857429755 instance=ExtResource("5_urvlt")]
 position = Vector2(-216, 219)
 
+[node name="Drone9" parent="Entities" unique_id=1439050967 instance=ExtResource("5_urvlt")]
+position = Vector2(49, 380)
+
 [node name="Bullets" type="Node2D" parent="." unique_id=685094705]
 metadata/_edit_lock_ = true
 
@@ -2853,13 +2856,13 @@ texture = SubResource("GradientTexture2D_5xhmx")
 
 [node name="Tubelight1" type="PointLight2D" parent="EnvironmentLights" unique_id=602254299]
 position = Vector2(192, 397)
-scale = Vector2(1, 2.1200004)
+scale = Vector2(1.0250001, 2.1200004)
 energy = 5.0
 texture = ExtResource("6_d4w6o")
 
 [node name="Tubelight2" type="PointLight2D" parent="EnvironmentLights" unique_id=888558008]
 position = Vector2(272, 405.5)
-scale = Vector2(1, 2.46)
+scale = Vector2(1.025, 2.46)
 energy = 5.0
 texture = ExtResource("6_d4w6o")
 

@@ -10,6 +10,12 @@ var health := 3
 #The Drone's idle animation is on Autoplay in AnimatedSprite2D
 
 
+func _ready() -> void:
+	$DroneVisuals/Drone.material = $DroneVisuals/Drone.material.duplicate()
+	# .duplicate() so each drone in the scene has its own shader material 
+	# and all the drones in the scene dont share the same shader material
+	# otherwise if you shoot one drone, all the drones in the scene will flash white
+
 func _physics_process(_delta: float) -> void:
 	if player : 
 		var player_dir = (player.position - position).normalized()
@@ -59,3 +65,7 @@ func hit():
 	health -= 1
 	if health <= 0:
 		explode()
+	
+	var tween = create_tween()
+	tween.tween_property($DroneVisuals/Drone.material, "shader_parameter/Progress", 0.0, 0.1) #flashes white
+	tween.tween_property($DroneVisuals/Drone.material, "shader_parameter/Progress", 1, 0.7) #gets its color back

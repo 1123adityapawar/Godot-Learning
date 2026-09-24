@@ -49,6 +49,9 @@ func get_input():
 			shoot.emit(position, get_local_mouse_position().normalized())
 			#get_local_mouse_position() gives us the cursor pos relative to the player.
 			
+			$ShootAudio.play(0.0)
+			
+			
 			#.normalized() makes the direction vector have a length of 1, i.e. √(x² + y²) = 1
 			#so that bullet speed doesn't change based on how far the cursor is
 			$ShootBuffer.start()
