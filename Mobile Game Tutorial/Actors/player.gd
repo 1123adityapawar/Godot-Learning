@@ -14,6 +14,7 @@ var start_position: Vector2
 
 func _ready():
 	start_position = global_position
+	
 
 func _physics_process(delta):
 	var direction = Input.get_axis("move_left", "move_right")
@@ -27,7 +28,7 @@ func _physics_process(delta):
 		animated_sprite_2d.play("run" if direction else "idle")
 	
 	#For pc input
-	if Input.is_action_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y -= jump_impulse
 	
 	if direction:

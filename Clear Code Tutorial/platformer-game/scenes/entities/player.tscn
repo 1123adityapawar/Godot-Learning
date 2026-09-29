@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://de5wf7al0hknv" path="res://graphics/characters/player.png" id="2_08t41"]
 [ext_resource type="Texture2D" uid="uid://otyoj5px7yk7" path="res://graphics/ui/crosshair.png" id="3_1ie0h"]
 [ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="4_42nxq"]
+[ext_resource type="Texture2D" uid="uid://dskgdvhe3yvay" path="res://graphics/ui/Button.png" id="5_5u6hq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xhmx"]
 radius = 8.0
@@ -103,6 +104,49 @@ _data = {
 data = PackedByteArray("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4gYghFEAggFdUQQSSSSWWT/v9/ttbZZJsEEgbEhIIog3pAiCCSyy3Tdfvvv99trp0gggEggZMBGMEAAAQQQQQTTbbdtt9999ckgkgkEEAg7sSAiAAQQCCE4YIYYZZZbrO++3vmtssEiyAQRs0UgiiDuyQAAJJLLLN1u2++3321uyCCCCQCCNmHGyiQARBABBMkksst12230/b33XTSSSQbBBI2JCQAABXFAgEEEEkEk627bfb7b3a9IIIIIIIIKxdPTJJAAAEAg2CSSyy23XbT9vtt7rbbZI0gEEgjIkBFFcYgiiAQQQQTZZbbddtt77O2utsskgkAjgSMQQAACAQWwAIIIJBBJBN1uu2222u1vSCCCCCCCCDgEArEQMsgUw47nlauHWBhH4MAbm9hoilHxYyiSAAABBPFMEEsMsst03Xa7ba62229IBIIBBIKxIcaRIIAAEAgEpUw2aa7bf/ztdttddbbZJ0ggEEggDEgBtMEgiiACCASlDLNNdvvv/O212ut1slkmiCAQSARsQUG0iQCKIAIIBKUMst1223/867XXXW2yyw7BIIBBBI0JAXTKJIAAAAggiCSy2W66+/TrdddbrbbZZwggEggEEg5FqNIkkEACAASQABDDLLbddK2+/+//+998m22ywSCACALCxIACIAIBBXFEggEEEggkm3Xbb7/f/7yt9rrpbYJJK4gEEjMEAAEF8UQAQQCCCCC6bLbddtt/9L////3vuulvSCAQSCAQcQWmiiQQAABABLFEEkkstl1sq+/ff//f/byttdbZLJIII0gEHEEAAEAE8tEgiiiCCCCbJZbdddt99L3+++992utnCCAQSCCAQcFbm0kSCQAAAE6SBEFlt228m267bb7777yvvfddbbZLDsEggEEHIkABNIokEEUUQQBIIJbbdt9//Ku222++3298na622WySGCLIBBIWJAAABXBIAAAAgEEAmSCSwy2W3Wyr7tvtvffdtJ1ttlklgkEGQQSDsCUAAADkiSSQAAABBJMEkkssttt0nXbbbe+7bayrrbZZZJIJIkgEEHYkBFFFMIEEEUQACARzRDDbdd7//Juuu22223vsq7XW22yyWGKIBBIIByBIAXBIIABEAAgEs0AQQQSSWSyLLbbdbrtdtJ2uuumtstliSCCCCASCAZkZc2kUSSQCAJJJBAAAEEEgmCWSyy2W62yrddddddbbbH+3utsssAgCwQSCMQQUQQDkESSQQAAAAFoAAkkst1u0iy2222663XSdbrbbbbZZLEVlsgkAABACsASAACAQCCC2SQSCKABAIFgktltu12+8mW6a23W626SrbLbZZZJYYkggEEgggLEhHlkkkggigABW2iigSAAIJElllt112338m22223W222xv997ttbdLJgggEEggHQEg9tJIoIEgggBmkUSSACIIJEksstt112+0my22222222xv999ttrrrZkgggEEgggYE6NpJFEkkEEB02kiiSCCIAEEkhlhtmmusbbb77/f///R//v99tvdrrGtstkkkkAgCARkSCACACCC2CSQQQQAAAEIAAgEkEslkWW23W7bbb7xt9/vv999vtG292uuttsstyCAQSCDswQCO2yyiiiSCQHSKJJIIIAAEQQQwSyWWW2xbrrtttt799G+33v23vu2sbXW3Wy2WSSYIIBBwJAIIBPJAABFFEAAEcEkEAEUQQCBJJJJZLLLbbFuuuuu22128XbbbbbXa7XRdbrbZbZLJLgEEg4ggggEE8EAAACiACABKCCARRAABBEEEkkksMsssS2223W3XW6xrrrrdddbrbF1tltsssslhyCCCCDgQQQTzQAAABAABAEpBIBAAIogAHAAGGKzbXfRJZLJZZbZbbFlttttttttsWW22Wy2WWWBZLJJJJJBJBXQkgEEEAgggXAAgAEUQAAAigSAAAIIJLAUUVuuu2238SwyWSyWWSyxLJZZZZLLJZEslhksMkkklCCCCCCCDoQyhAIBBAIBBADtJAIAAAAEACCCCCGGAwwwFDLFFFFLbbB1ut12uuuu0Ha663W63W2wbbbbZZZYoYMggggggghZgewQQQQQQQQQBBBDTTRBBBAEEEMEENNNMEwCCGiCCCAQAIBAIAAAAA")
 format = 3
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xhmx"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(197, 2716, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0eiq"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(606, 2716, 181, 189)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qh41t"]
+size = Vector2(180, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4qa6"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(197, 2498, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss7kx"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(606, 2498, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5u6hq"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(2148, 101, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnykm"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(2557, 101, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5rqy"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(1142, 2498, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6tgf"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(1551, 2498, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73kkf"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(1142, 1626, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n5sgd"]
+atlas = ExtResource("5_5u6hq")
+region = Rect2(1551, 1626, 181, 189)
+
 [node name="Player" type="CharacterBody2D" unique_id=78775730]
 collision_layer = 2
 collision_mask = 5
@@ -111,7 +155,7 @@ gravity = 600
 jump_strength = 250
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1715723527]
-zoom = Vector2(2.5, 2.5)
+zoom = Vector2(3.5, 3.5)
 process_callback = 0
 limit_left = -512
 limit_top = -352
@@ -167,3 +211,107 @@ texture_scale = 0.75
 [node name="ShootAudio" type="AudioStreamPlayer2D" parent="." unique_id=1253393512]
 stream = SubResource("AudioStreamWAV_42nxq")
 max_distance = 250.0
+
+[node name="Buttons" type="CanvasLayer" parent="." unique_id=1196021174]
+
+[node name="LeftControl" type="Control" parent="Buttons" unique_id=1788283408]
+layout_mode = 3
+anchor_left = 0.017
+anchor_top = 0.967
+anchor_right = 0.083
+anchor_bottom = 1.0
+offset_left = 59.239998
+offset_top = -171.23999
+offset_right = 81.99999
+offset_bottom = -59.23999
+grow_vertical = 0
+
+[node name="LeftButton" type="TouchScreenButton" parent="Buttons/LeftControl" unique_id=1381446149]
+scale = Vector2(0.7, 0.7)
+texture_normal = SubResource("AtlasTexture_5xhmx")
+texture_pressed = SubResource("AtlasTexture_u0eiq")
+shape = SubResource("RectangleShape2D_qh41t")
+action = "left"
+
+[node name="RightControl" type="Control" parent="Buttons" unique_id=1260147087]
+layout_mode = 3
+anchor_left = 0.15
+anchor_top = 0.883
+anchor_right = 0.183
+anchor_bottom = 0.95
+offset_left = 32.0
+offset_top = -110.76001
+offset_right = 72.0
+offset_bottom = -70.76001
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RightButton" type="TouchScreenButton" parent="Buttons/RightControl" unique_id=1535004489]
+scale = Vector2(0.7, 0.7)
+texture_normal = SubResource("AtlasTexture_d4qa6")
+texture_pressed = SubResource("AtlasTexture_ss7kx")
+shape = SubResource("RectangleShape2D_qh41t")
+action = "right"
+
+[node name="JumpControl" type="Control" parent="Buttons" unique_id=468972828]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -242.0
+offset_right = -99.0
+offset_bottom = -202.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="JumpButton" type="TouchScreenButton" parent="Buttons/JumpControl" unique_id=1799689635]
+scale = Vector2(0.7, 0.7)
+texture_normal = SubResource("AtlasTexture_5u6hq")
+texture_pressed = SubResource("AtlasTexture_dnykm")
+shape = SubResource("RectangleShape2D_qh41t")
+action = "jump"
+
+[node name="ShootControl" type="Control" parent="Buttons" unique_id=1457998642]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -285.0
+offset_top = -144.0
+offset_right = -245.0
+offset_bottom = -104.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ShootButton" type="TouchScreenButton" parent="Buttons/ShootControl" unique_id=41226135]
+scale = Vector2(0.7, 0.7)
+texture_normal = SubResource("AtlasTexture_c5rqy")
+texture_pressed = SubResource("AtlasTexture_b6tgf")
+shape = SubResource("RectangleShape2D_qh41t")
+action = "shoot"
+
+[node name="DashControl" type="Control" parent="Buttons" unique_id=1942800114]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -289.0
+offset_top = 60.0
+offset_right = -249.0
+offset_bottom = 100.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="DashButton" type="TouchScreenButton" parent="Buttons/DashControl" unique_id=1411165185]
+scale = Vector2(0.7, 0.7)
+texture_normal = SubResource("AtlasTexture_73kkf")
+texture_pressed = SubResource("AtlasTexture_n5sgd")
+shape = SubResource("RectangleShape2D_qh41t")
+action = "dash"
