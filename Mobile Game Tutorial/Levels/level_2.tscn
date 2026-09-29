@@ -500,6 +500,7 @@ shape = SubResource("WorldBoundaryShape2D_bueu7")
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(120, 496)
 zoom = Vector2(3, 3)
+process_callback = 0
 limit_left = 0
 limit_top = 108
 limit_right = 1408

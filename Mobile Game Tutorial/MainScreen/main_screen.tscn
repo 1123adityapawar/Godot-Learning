@@ -1,104 +1,28 @@
-[gd_scene load_steps=14 format=3 uid="uid://duupjy5cgfgcj"]
+[gd_scene load_steps=11 format=3 uid="uid://duupjy5cgfgcj"]
 
 [ext_resource type="Script" path="res://MainScreen/main_screen.gd" id="1_df5r5"]
 [ext_resource type="TileSet" uid="uid://b8ollnpu1av3u" path="res://assets/Others/world.tres" id="2_147ek"]
 [ext_resource type="PackedScene" uid="uid://cu5qisaeh4c6s" path="res://Levels/level_1.tscn" id="2_u7prs"]
-[ext_resource type="PackedScene" uid="uid://b0wffos4ripsm" path="res://Props/Spikes/spike_bottom.tscn" id="3_mu6tb"]
-[ext_resource type="PackedScene" uid="uid://u1v1fejqgpl2" path="res://Props/Spikes/spike_skull.tscn" id="4_dhagp"]
-[ext_resource type="PackedScene" uid="uid://dl4xogpvd3ncb" path="res://Props/Spikes/spike_top.tscn" id="5_hhhep"]
+[ext_resource type="Texture2D" uid="uid://14hqscvxuja4" path="res://assets/GUI/Button.png" id="6_6rs4d"]
 [ext_resource type="PackedScene" uid="uid://dhfrkfc2ejp5t" path="res://UserInterface/bg.tscn" id="6_paulv"]
 [ext_resource type="Texture2D" uid="uid://cp5pywgri2cvh" path="res://assets/Sprites/HUD/title-screen.png" id="7_ilr83"]
-[ext_resource type="Texture2D" uid="uid://deixqhe038r5g" path="res://assets/Sprites/HUD/press-enter-text.png" id="8_2yk0r"]
-[ext_resource type="PackedScene" uid="uid://dinpppgyybxc5" path="res://UserInterface/fader.tscn" id="9_xgyeg"]
+[ext_resource type="FontFile" uid="uid://cd23w3pwm8u6c" path="res://assets/Others/Kenney Bold.ttf" id="7_k55b7"]
 
-[sub_resource type="Animation" id="Animation_2jqei"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/Title:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(208, -176)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Prompt:self_modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Camera2D:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(560, 504)]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ge1r"]
+atlas = ExtResource("6_6rs4d")
+region = Rect2(173, 433, 425, 189)
 
-[sub_resource type="Animation" id="Animation_ktp5b"]
-resource_name = "open"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/Title:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(208, -176), Vector2(208, 50)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Prompt:self_modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.8, 1.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Camera2D:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(560, 534), Vector2(560, 504)]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qgl0"]
+atlas = ExtResource("6_6rs4d")
+region = Rect2(1085, 433, 426, 189)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_1xj2f"]
-_data = {
-"RESET": SubResource("Animation_2jqei"),
-"open": SubResource("Animation_ktp5b")
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_mspnx"]
+atlas = ExtResource("6_6rs4d")
+region = Rect2(629, 433, 425, 189)
 
 [node name="MainScreen" type="Node2D"]
 script = ExtResource("1_df5r5")
-next_level = ExtResource("2_u7prs")
+level_select_scene = ExtResource("2_u7prs")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(560, 504)
@@ -123,82 +47,86 @@ layer_1/y_sort_origin = 0
 layer_1/z_index = 0
 layer_1/tile_data = PackedInt32Array(1179670, 1, 131072, 1179671, 1, 196608, 1179672, 1, 131072, 983067, 1, 262144, 983068, 1, 262144, 983070, 1, 262144, 983071, 1, 262144, 458801, 589824, 7, 458764, 720896, 7, 2228272, 1, 196608, 2228273, 1, 196608, 2228274, 1, 196608, 2228271, 1, 131072, 2228275, 1, 131072, 2228276, 1, 131072, 2228277, 1, 131072, 1114188, 983042, 6, 1179724, 983042, 7, 1114189, 1048578, 6, 1179725, 1048578, 7, 1114190, 1114114, 6, 1179726, 1114114, 7, 1114199, 983042, 6, 1179735, 983042, 7, 1114200, 1048578, 6, 1179736, 1048578, 7, 1114201, 1114114, 6, 1179737, 1114114, 7, 1179668, 393218, 7, 1245226, 393218, 7, 1179693, 393218, 7, 2097212, 393218, 7, 2162717, 1507330, 9, 2228253, 1507330, 10, 2162718, 1572866, 9, 2228254, 1572866, 10, 2031666, 851970, 9, 2097202, 851970, 10, 2031667, 917506, 9, 2097203, 917506, 10, 2162724, 1048578, 9, 2228260, 1048578, 10, 2162725, 1114114, 9, 2228261, 1114114, 10, 1835084, 720896, 7, 1114161, 458754, 4, 1179697, 458754, 5, 1048626, 524290, 3, 1114162, 524290, 4, 1179698, 524290, 5, 983091, 589826, 2, 1048627, 589826, 3, 1114163, 589826, 4, 1179699, 589826, 5, 1245235, 589826, 6, 1310771, 589826, 7, 983092, 655362, 2, 1048628, 655362, 3, 1114164, 655362, 4, 1179700, 655362, 5, 1245236, 655362, 6, 1310772, 655362, 7, 983093, 720898, 2, 1048629, 720898, 3, 1114165, 720898, 4, 1179701, 720898, 5, 1245237, 720898, 6, 1310773, 720898, 7, 983094, 786434, 2, 1048630, 786434, 3, 1114166, 786434, 4, 1179702, 786434, 5, 1310774, 786434, 7, 1048631, 851970, 3, 1114167, 851970, 4, 1179703, 851970, 5, 1114168, 917506, 4)
 
-[node name="SpikeBottom" parent="TileMap" instance=ExtResource("3_mu6tb")]
-position = Vector2(760, 555)
-
-[node name="SpikeSkull" parent="TileMap" instance=ExtResource("4_dhagp")]
-position = Vector2(776, 554)
-
-[node name="SpikeSkull20134" parent="TileMap" instance=ExtResource("4_dhagp")]
-position = Vector2(792, 554)
-
-[node name="SpikeSkull20135" parent="TileMap" instance=ExtResource("4_dhagp")]
-position = Vector2(808, 554)
-
-[node name="SpikeBottom20136" parent="TileMap" instance=ExtResource("3_mu6tb")]
-position = Vector2(824, 555)
-
-[node name="SpikeBottom20137" parent="TileMap" instance=ExtResource("3_mu6tb")]
-position = Vector2(840, 555)
-
-[node name="SpikeBottom20138" parent="TileMap" instance=ExtResource("3_mu6tb")]
-position = Vector2(856, 555)
-
-[node name="SpikeTop" parent="TileMap" instance=ExtResource("5_hhhep")]
-position = Vector2(440, 244.5)
-
-[node name="SpikeTop20139" parent="TileMap" instance=ExtResource("5_hhhep")]
-position = Vector2(456, 244.5)
-
-[node name="SpikeTop20140" parent="TileMap" instance=ExtResource("5_hhhep")]
-position = Vector2(488, 244.5)
-
-[node name="SpikeTop20141" parent="TileMap" instance=ExtResource("5_hhhep")]
-position = Vector2(504, 244.5)
-
-[node name="SpikeBottom20142" parent="TileMap" instance=ExtResource("3_mu6tb")]
-position = Vector2(360, 299)
-
-[node name="SpikeSkull20143" parent="TileMap" instance=ExtResource("4_dhagp")]
-position = Vector2(376, 298)
-
-[node name="SpikeBottom20144" parent="TileMap" instance=ExtResource("3_mu6tb")]
-position = Vector2(392, 299)
-
 [node name="BG" parent="." instance=ExtResource("6_paulv")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Title" type="TextureRect" parent="CanvasLayer"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = -1
+anchor_left = 0.528
+anchor_top = 0.195
+anchor_right = 0.528
+anchor_bottom = 0.195
 offset_left = -368.0
-offset_top = -176.0
 offset_right = 368.0
-offset_bottom = -16.0
+offset_bottom = 160.0
 grow_horizontal = 2
 texture = ExtResource("7_ilr83")
 
-[node name="Prompt" type="TextureRect" parent="CanvasLayer"]
-self_modulate = Color(1, 1, 1, 0)
-anchors_preset = 8
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -296.0
-offset_top = 36.0
-offset_right = 300.0
-offset_bottom = 132.0
+anchor_top = 0.625
+anchor_right = 0.527
+anchor_bottom = 0.625
+offset_left = -289.0
+offset_top = -81.0
+offset_right = 318.44
+offset_bottom = 91.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("8_2yk0r")
 
-[node name="fader" parent="CanvasLayer" instance=ExtResource("9_xgyeg")]
+[node name="PlayButton" type="TextureButton" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = SubResource("AtlasTexture_0ge1r")
+texture_pressed = SubResource("AtlasTexture_1qgl0")
+texture_hover = SubResource("AtlasTexture_mspnx")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "open"
-libraries = {
-"": SubResource("AnimationLibrary_1xj2f")
-}
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/PlayButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 198.0
+offset_right = -199.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.45098, 0.541176, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = ExtResource("7_k55b7")
+theme_override_font_sizes/font_size = 23
+text = "START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="TextureButton" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = SubResource("AtlasTexture_0ge1r")
+texture_pressed = SubResource("AtlasTexture_1qgl0")
+texture_hover = SubResource("AtlasTexture_mspnx")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/ExitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 121.0
+offset_right = -121.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.45098, 0.541176, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = ExtResource("7_k55b7")
+theme_override_font_sizes/font_size = 23
+text = "EXIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/PlayButton" to="." method="_on_play_button_down"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/ExitButton" to="." method="_on_exit_button_down"]
