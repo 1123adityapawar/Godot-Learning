@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0fdtbwig8ygh" path="res://scripts/bullet.gd" id="1_byxw7"]
 [ext_resource type="Texture2D" uid="uid://nss02ym145bd" path="res://graphics/fire/default.png" id="1_ma0cl"]
+[ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="3_r16mb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xhmx"]
 size = Vector2(10, 4)
@@ -16,6 +17,13 @@ scale = Vector2(1.505, 1.505)
 texture = ExtResource("1_ma0cl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=539861121]
+visible = false
 shape = SubResource("RectangleShape2D_5xhmx")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1866638777]
+color = Color(0.56700015, 0.2488403, 0.02949462, 1)
+energy = 2.63
+texture = ExtResource("3_r16mb")
+texture_scale = 0.1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
