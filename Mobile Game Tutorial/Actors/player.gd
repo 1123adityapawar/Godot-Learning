@@ -26,7 +26,8 @@ func _physics_process(delta):
 	else:
 		animated_sprite_2d.play("run" if direction else "idle")
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	#For pc input
+	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y -= jump_impulse
 	
 	if direction:
@@ -67,3 +68,11 @@ func _on_revive_timer_timeout():
 	animated_sprite_2d.play("idle")
 	damage_taken = false
 	set_physics_process(true)
+
+func jump() : #for mobile input
+	if is_on_floor():
+		velocity.y -= jump_impulse
+
+
+func _on_jump_button_pressed():
+	jump() 

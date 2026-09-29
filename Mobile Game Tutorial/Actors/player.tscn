@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://ckt56b0r56sll"]
+[gd_scene load_steps=30 format=3 uid="uid://ckt56b0r56sll"]
 
 [ext_resource type="Texture2D" uid="uid://cmfhqqlapoqb6" path="res://assets/Sprites/Characters/player/jump/player-jump-2.png" id="1_6xvtp"]
 [ext_resource type="Script" path="res://Actors/player.gd" id="1_7dgss"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://447axqcv1ooq" path="res://assets/Sprites/Characters/player/jump/player-jump-1.png" id="8_muyrj"]
 [ext_resource type="PackedScene" uid="uid://kktngreqjkox" path="res://Components/hit_box_component.tscn" id="16_xqcqs"]
 [ext_resource type="PackedScene" uid="uid://b5gugbvrilk8m" path="res://Components/hurt_box_component.tscn" id="17_tyw2w"]
+[ext_resource type="Texture2D" uid="uid://14hqscvxuja4" path="res://assets/GUI/Button.png" id="18_jmctv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_d3x6c"]
 animations = [{
@@ -99,6 +100,33 @@ size = Vector2(13, 2)
 radius = 7.0
 height = 24.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_h31n5"]
+atlas = ExtResource("18_jmctv")
+region = Rect2(197, 2716, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqe7v"]
+atlas = ExtResource("18_jmctv")
+region = Rect2(401, 2716, 181, 189)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7e5mh"]
+size = Vector2(180, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u63ar"]
+atlas = ExtResource("18_jmctv")
+region = Rect2(197, 2498, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cglbd"]
+atlas = ExtResource("18_jmctv")
+region = Rect2(401, 2498, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thgxv"]
+atlas = ExtResource("18_jmctv")
+region = Rect2(2148, 101, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqrft"]
+atlas = ExtResource("18_jmctv")
+region = Rect2(2352, 101, 181, 189)
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 script = ExtResource("1_7dgss")
@@ -133,4 +161,61 @@ shape = SubResource("CapsuleShape2D_syf3k")
 wait_time = 2.0
 one_shot = true
 
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="LeftControl" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchor_left = 0.042
+anchor_top = 0.82
+anchor_right = 0.139
+anchor_bottom = 0.889
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="MoveLeftButton" type="TouchScreenButton" parent="CanvasLayer/LeftControl"]
+scale = Vector2(0.734807, 0.708995)
+texture_normal = SubResource("AtlasTexture_h31n5")
+texture_pressed = SubResource("AtlasTexture_kqe7v")
+shape = SubResource("RectangleShape2D_7e5mh")
+action = "move_left"
+
+[node name="RightControl" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchor_left = 0.208
+anchor_top = 0.82
+anchor_right = 0.277
+anchor_bottom = 0.917
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MoveRightButton" type="TouchScreenButton" parent="CanvasLayer/RightControl"]
+scale = Vector2(0.734807, 0.708995)
+texture_normal = SubResource("AtlasTexture_u63ar")
+texture_pressed = SubResource("AtlasTexture_cglbd")
+shape = SubResource("RectangleShape2D_7e5mh")
+action = "move_right"
+
+[node name="JumpControl" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchor_left = 0.889
+anchor_top = 0.625
+anchor_right = 0.944
+anchor_bottom = 0.764
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="JumpButton" type="TouchScreenButton" parent="CanvasLayer/JumpControl"]
+scale = Vector2(0.734807, 0.708995)
+texture_normal = SubResource("AtlasTexture_thgxv")
+texture_pressed = SubResource("AtlasTexture_qqrft")
+shape = SubResource("RectangleShape2D_7e5mh")
+
 [connection signal="timeout" from="ReviveTimer" to="." method="_on_revive_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/JumpControl/JumpButton" to="." method="_on_jump_button_pressed"]
